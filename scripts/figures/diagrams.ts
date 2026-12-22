@@ -336,13 +336,11 @@ function anatomy(): string {
     for (const p of t.points)
       if (Math.hypot(p[0], p[1]) > 0.5) corners.set(p.map((v) => v.toFixed(2)).join(), p);
   const corner = [...corners.values()].reduce((a, b) => (b[0] - b[1] > a[0] - a[1] ? b : a));
-  const mouth: XY = [(corner[0] + 0) / 1, 0];
   const lead = (from: XY, to: XY, c: string) => line(from, to, `stroke="${c}" stroke-width="0.12"`);
   const note = (at: XY, s: string, c: string, anchor = "start") =>
     text(at, s, 1.25, `fill="${c}" text-anchor="${anchor}"`);
   const southMouth = [...corners.values()].filter((p) => p[1] > 0);
   const mid: XY = [(southMouth[0][0] + southMouth[1][0]) / 2, southMouth[0][1]];
-  void mouth;
   const body = [
     draw(net),
     ...cores.map((t) =>
